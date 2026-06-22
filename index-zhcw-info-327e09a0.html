@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简明指南 · 中彩网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fce4b8 0%, #fbd9a3 30%, #f5cd94 60%, #f0bf80 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 780px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 20px 40px -12px rgba(140, 80, 20, 0.25), 0 6px 18px rgba(0, 0, 0, 0.05);
+            padding: 2.8rem 2.5rem;
+            transition: box-shadow 0.25s ease;
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                padding: 2rem 1.2rem;
+                border-radius: 28px;
+            }
+        }
+
+        /* 文章基调 */
+        .hero-tag {
+            display: inline-block;
+            background: #f7d9b0;
+            color: #7a4d1e;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #3c2816;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .subhead {
+            font-size: 1.05rem;
+            color: #7f5f3c;
+            border-left: 4px solid #e7b47a;
+            padding-left: 1rem;
+            margin: 0.75rem 0 1.6rem 0;
+            line-height: 1.5;
+        }
+
+        .content p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #3e2e1c;
+            margin-bottom: 1.4rem;
+        }
+
+        .content p:last-of-type {
+            margin-bottom: 0.5rem;
+        }
+
+        a {
+            color: #b7752e;
+            background: linear-gradient(to right, #fbead5, #fbead5);
+            background-size: 0% 2px;
+            background-repeat: no-repeat;
+            background-position: left 1.15em;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-size 0.2s ease, color 0.2s;
+            padding: 0.08rem 0.12rem;
+            border-radius: 4px;
+        }
+
+        a:hover {
+            background-size: 100% 2px;
+            color: #8f581d;
+            background-color: #f8e0c0;
+        }
+
+        .pull-quote {
+            margin: 2rem 0 1.8rem 0;
+            padding: 1.4rem 1.8rem;
+            background: #fef7ed;
+            border-radius: 24px;
+            border-left: 5px solid #daa15e;
+            font-style: normal;
+            color: #4b3822;
+            box-shadow: inset 0 1px 4px rgba(255, 205, 130, 0.3);
+        }
+
+        .pull-quote p {
+            margin-bottom: 0.2rem !important;
+            font-size: 1.05rem;
+        }
+
+        .pull-quote .quote-source {
+            display: block;
+            margin-top: 0.7rem;
+            font-size: 0.85rem;
+            color: #8f6d44;
+            letter-spacing: 0.3px;
+        }
+
+        .visit-note {
+            background: #f7edd9;
+            border-radius: 60px;
+            padding: 1.1rem 1.8rem;
+            margin: 2rem 0 0.8rem 0;
+            text-align: center;
+            font-weight: 500;
+            color: #4a321a;
+            font-size: 1.05rem;
+            border: 1px solid #ebd3b2;
+            box-shadow: 0 2px 6px rgba(190, 130, 60, 0.08);
+        }
+
+        .visit-note a {
+            background: transparent;
+            font-weight: 600;
+        }
+
+        .faq-mini {
+            margin-top: 2.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px dashed #ddc3a2;
+        }
+
+        .faq-mini details {
+            margin-bottom: 1rem;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            background: #fcf5ea;
+            transition: background 0.2s;
+        }
+
+        .faq-mini details[open] {
+            background: #f9efde;
+        }
+
+        .faq-mini summary {
+            font-weight: 600;
+            color: #5f421f;
+            cursor: pointer;
+            padding: 0.3rem 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .faq-mini summary::before {
+            content: "▸";
+            color: #c28d4f;
+            font-size: 1.2rem;
+            line-height: 1;
+            transition: transform 0.2s;
+        }
+
+        .faq-mini details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .faq-mini details p {
+            margin: 0.6rem 0 0.2rem 0 !important;
+            font-size: 0.95rem;
+            color: #4a3a28;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #7a623f;
+            text-align: center;
+            border-top: 1px solid #eedbc5;
+            padding-top: 1.5rem;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #e7cfb0, #f5e1c5, #e7cfb0);
+            margin: 1.8rem 0 0.8rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-tag">📋 简明指南</div>
+        <h1>中彩网 · 日常访问与信息参考</h1>
+        <div class="subhead">
+            没有复杂的门槛，只有朴素的提醒。从浏览器到页面，一份生活化的快速索引。
+        </div>
+
+        <div class="content">
+            <p>
+                偶尔想看看彩票相关的开奖结果、玩法说明或历史数据，很多人第一反应是打开常用的渠道去查找。但网上的信息源太杂，广告和诱导链接经常混在正常内容中间，一不小心就点进推广页面。这时候，一个干净、直接的站点就显得很重要。
+            </p>
+            <p>
+                我在几年前开始把 <a href="https://index-zhcw.com">中彩网</a> 当作固定的信息参考地。没有夸张的弹窗，也没有“必中”“包赚”之类的字眼，页面结构偏向工具属性——查号码、看走势、读规则，每件事都摆在那，不绕弯子。尤其对于刚接触彩票的朋友，这种清爽的体验能省下不少辨别信息的时间。
+            </p>
+            <p>
+                不过也要提醒一句：任何信息站点都只是工具，保持自己的判断节奏才是关键。下面是我自己整理的一些使用角度和提醒，希望能给你搭把手。
+            </p>
+        </div>
+
+        <!-- 引用 / 提示块 -->
+        <div class="pull-quote">
+            <p>“信息本身是中性的，但获取信息的习惯会影响你的判断。把站点当作助手，而不是向导。”</p>
+            <span class="quote-source">—— 一位彩民手记</span>
+        </div>
+
+        <div class="content">
+            <p>
+                常用的场景大概分三类：一是核对开奖号码，大部分人都习惯在开奖后半小时内刷新页面；二是看冷热号或区间分布，虽然走势图不能预测未来，但能帮你回顾历史；三是了解游戏规则调整，比如奖级变更或派奖活动，官方公告一般会置顶。这三个需求在 <a href="https://index-zhcw.com">中彩网</a> 上都能直接找到对应入口，不用翻三级菜单。
+            </p>
+            <p>
+                另外，页面加载速度也算利索，没有太多追踪脚本拖后腿。用手机浏览器打开时，排版会自适应，不需要左右缩放。这一点对于在路上临时查号码的人来说很友好。
+            </p>
+        </div>
+
+        <!-- FAQ 摘要 -->
+        <div class="faq-mini">
+            <details>
+                <summary>需要注册或登录才能查看数据吗？</summary>
+                <p>大部分内容（开奖结果、走势图、规则说明）都不需要账号。只有个别互动或历史数据导出功能可能会提示登录，但日常查看完全匿名。</p>
+            </details>
+            <details>
+                <summary>数据更新大概在什么时间？</summary>
+                <p>通常开奖后几分钟内就会同步到页面，不同彩种略有延迟。建议在官方开奖时间过后 15～30 分钟再刷新，信息更稳定。</p>
+            </details>
+            <details>
+                <summary>手机版和电脑版内容一样吗？</summary>
+                <p>核心数据一致，但手机版布局更紧凑，走势图默认以横向滚动展示。部分高级筛选功能在电脑上操作更方便。</p>
+            </details>
+        </div>
+
+        <!-- 访问句 / 核心链接 -->
+        <div class="visit-note">
+            🧭 想自己体验一下？直接去 <a href="https://index-zhcw.com">中彩网</a> 逛逛，按你的节奏来就好。
+        </div>
+
+        <hr>
+
+        <div class="footer-note">
+            一份生活化的索引 · 保持轻松，保持清醒
+        </div>
+    </div>
+</body>
+</html>
